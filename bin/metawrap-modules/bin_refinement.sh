@@ -156,7 +156,7 @@ fi
 n_binnings=0
 if [[ -d $bins1 ]]; then 
 	mkdir ${out}/binsA
-	for F in ${bins1}/*; do
+	for F in ${bins1}/*.fa; do
 		SIZE=$(stat -c%s "$F")
 		if (( $SIZE > 50000)) && (( $SIZE < 20000000)); then 
 			BASE=${F##*/}
@@ -174,7 +174,7 @@ fi
 
 if [[ -d $bins2 ]]; then 
 	mkdir ${out}/binsB
-	for F in ${bins2}/*; do
+	for F in ${bins2}/*.fa; do
 		SIZE=$(stat -c%s "$F")
 		if (( $SIZE > 50000)) && (( $SIZE < 20000000)); then 
 			BASE=${F##*/}
@@ -190,7 +190,7 @@ fi
 
 if [[ -d $bins3 ]]; then 
 	mkdir ${out}/binsC
-	for F in ${bins3}/*; do
+	for F in ${bins3}/*.fa; do
 		SIZE=$(stat -c%s "$F")
 		if (( $SIZE > 50000)) && (( $SIZE < 20000000)); then 
 			BASE=${F##*/}
