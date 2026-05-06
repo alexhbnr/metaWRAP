@@ -33,6 +33,7 @@ help_message () {
 	echo "	--keep-ambiguous	for contigs that end up in more than one bin, keep them in all bins (default: keeps them only in the best bin)"
 	echo "	--remove-ambiguous	for contigs that end up in more than one bin, remove them in all bins (default: keeps them only in the best bin)"
 	echo "	--quick			adds --reduced_tree option to checkm, reducing runtime, especially with low memory"
+	echo "	--skip-plotting	dont create the summary plot"
 	echo "";}
 
 comm () { ${SOFT}/print_comment.py "$1" "-"; }
@@ -75,7 +76,7 @@ source $config_file
 threads=1; mem=40; out="false"; comp=70; cont=10; x=10; c=70; 
 bins1=None; bins2=None; bins3=None
 # long options defaults
-run_checkm=true; refine=true; cherry_pick=true; dereplicate=partial; quick=false
+run_checkm=true; refine=true; cherry_pick=true; dereplicate=partial; quick=false; skip_plotting=true;
 
 # load in params
 OPTS=`getopt -o ht:m:o:x:c:A:B:C: --long help,skip-checkm,skip-refinement,skip-consolidation,keep-ambiguous,remove-ambiguous,quick -- "$@"`
@@ -100,6 +101,7 @@ while true; do
 		--keep-ambiguous) dereplicate=false; shift 1;;
 		--remove-ambiguous) dereplicate=complete; shift 1;;
 		--quick) quick=true; shift 1;;
+		--skip-plotting) skip_plotting=true; shift 1;;
                 --) help_message; exit 1; shift; break ;;
                 *) break;;
         esac
@@ -472,10 +474,12 @@ fi
 
 
 if [ "$run_checkm" == "true" ]; then
-        comm "making completion and contamination ranking plots of final outputs"
-        ${SOFT}/plot_binning_results.py $comp $cont $(ls | grep ".stats")
-	mv binning_results.eps figures/binning_results.eps
-	mv binning_results.png figures/binning_results.png
+	if [ "$skip_plotting" == "true" ]; then
+		comm "making completion and contamination ranking plots of final outputs"
+		${SOFT}/plot_binning_results.py $comp $cont $(ls | grep ".stats")
+		mv binning_results.eps figures/binning_results.eps
+		mv binning_results.png figures/binning_results.png
+	fi
 	
 	comm "making contig membership files (for Anvio and other applications)"
 	for dir in *_bins; do
