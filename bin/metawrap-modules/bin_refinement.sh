@@ -33,7 +33,7 @@ help_message () {
 	echo "	--keep-ambiguous	for contigs that end up in more than one bin, keep them in all bins (default: keeps them only in the best bin)"
 	echo "	--remove-ambiguous	for contigs that end up in more than one bin, remove them in all bins (default: keeps them only in the best bin)"
 	echo "	--quick			adds --reduced_tree option to checkm, reducing runtime, especially with low memory"
-	echo "	--skip-plotting	dont create the summary plot"
+	echo "	--skip-plotting		dont create the summary plot"
 	echo "";}
 
 comm () { ${SOFT}/print_comment.py "$1" "-"; }
@@ -79,7 +79,7 @@ bins1=None; bins2=None; bins3=None
 run_checkm=true; refine=true; cherry_pick=true; dereplicate=partial; quick=false; skip_plotting=false;
 
 # load in params
-OPTS=`getopt -o ht:m:o:x:c:A:B:C: --long help,skip-checkm,skip-refinement,skip-consolidation,keep-ambiguous,remove-ambiguous,quick -- "$@"`
+OPTS=`getopt -o ht:m:o:x:c:A:B:C: --long help,skip-checkm,skip-refinement,skip-consolidation,keep-ambiguous,remove-ambiguous,quick,skip-plotting -- "$@"`
 # make sure the params are entered correctly
 if [ $? -ne 0 ]; then help_message; exit 1; fi
 
