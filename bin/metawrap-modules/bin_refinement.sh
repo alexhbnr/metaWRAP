@@ -76,7 +76,7 @@ source $config_file
 threads=1; mem=40; out="false"; comp=70; cont=10; x=10; c=70; 
 bins1=None; bins2=None; bins3=None
 # long options defaults
-run_checkm=true; refine=true; cherry_pick=true; dereplicate=partial; quick=false; skip_plotting=true;
+run_checkm=true; refine=true; cherry_pick=true; dereplicate=partial; quick=false; skip_plotting=false;
 
 # load in params
 OPTS=`getopt -o ht:m:o:x:c:A:B:C: --long help,skip-checkm,skip-refinement,skip-consolidation,keep-ambiguous,remove-ambiguous,quick -- "$@"`
@@ -474,7 +474,7 @@ fi
 
 
 if [ "$run_checkm" == "true" ]; then
-	if [ "$skip_plotting" == "true" ]; then
+	if [ "$skip_plotting" == "false" ]; then
 		comm "making completion and contamination ranking plots of final outputs"
 		${SOFT}/plot_binning_results.py $comp $cont $(ls | grep ".stats")
 		mv binning_results.eps figures/binning_results.eps
